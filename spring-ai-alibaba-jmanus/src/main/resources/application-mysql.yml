@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:mysql://your-mysql-host:3306/openmanus_db?serverTimezone=UTC&useUnicode=true&characterEncoding=utf8
+    url: jdbc:mysql://cluster01.proxysql.staging.internal:6032/dlph?serverTimezone=UTC&useUnicode=true&characterEncoding=utf8
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: your_mysql_username
-    password: your_mysql_password
+    username: dlph_15509_v1_rw
+    password: Kv1dJmjps1tQkA4ivMC8KexuwOngP9hS
   jpa:
     database-platform: org.hibernate.dialect.MySQLDialect

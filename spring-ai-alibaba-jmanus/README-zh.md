@@ -102,11 +102,11 @@ docker run -d \
 
 # 或者启动并持久化数据（推荐）
 docker run -d \
-  --name jmanus \
+  --name jmanus-v1 \
   -p 18080:18080 \
-  -e DASHSCOPE_API_KEY=your_api_key_here \
-  -v $(pwd)/h2-data:/app/extracted/h2-data \
-  -v $(pwd)/extensions:/app/extracted/extensions \
+  -e DASHSCOPE_API_KEY=sk-5c29d1adb5c7442ca430eabb881e620 \
+  -v /opt/data/jmanus/h2-data:/app/extracted/h2-data \
+  -v /opt/data/jmanus/extensions:/app/extracted/extensions \
   sca-registry.cn-hangzhou.cr.aliyuncs.com/spring-ai-alibaba/jmanus:develop
 ```
 
@@ -123,9 +123,9 @@ mkdir -p /path/to/jmanus/extensions
 docker run -d \
   --name jmanus \
   -p 18080:18080 \
-  -e DASHSCOPE_API_KEY=your_api_key_here \
-  -v /path/to/jmanus/h2-data:/app/extracted/h2-data \
-  -v /path/to/jmanus/extensions:/app/extracted/extensions \
+  -e DASHSCOPE_API_KEY=sk-5c29d1adb5c7442ca430eabb881e620f \
+  -v /opt/data/jmanus/h2-data:/app/extracted/h2-data \
+  -v /opt/data/jmanus/extensions:/app/extracted/extensions \
   --restart unless-stopped \
   springaialibaba/jmanus:develop
 ```

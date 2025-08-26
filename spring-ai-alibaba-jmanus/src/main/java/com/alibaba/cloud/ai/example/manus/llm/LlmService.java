@@ -20,6 +20,8 @@ import com.alibaba.cloud.ai.example.manus.dynamic.model.entity.DynamicModelEntit
 import com.alibaba.cloud.ai.example.manus.dynamic.model.repository.DynamicModelRepository;
 import com.alibaba.cloud.ai.example.manus.event.JmanusListener;
 import com.alibaba.cloud.ai.example.manus.event.ModelChangeEvent;
+import com.alibaba.cloud.ai.example.manus.tool.advisor.SimpleLogAdvisor;
+
 import io.micrometer.observation.ObservationRegistry;
 import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
@@ -336,7 +338,7 @@ public class LlmService implements ILlmService, JmanusListener<ModelChangeEvent>
 			OpenAiChatOptions defaultOptions) {
 		OpenAiChatModel chatModel = openAiChatModel(dynamicModelEntity, defaultOptions);
 		return ChatClient.builder(chatModel)
-			.defaultAdvisors(new SimpleLoggerAdvisor())
+			.defaultAdvisors(new SimpleLogAdvisor())
 			.defaultOptions(OpenAiChatOptions.fromOptions(defaultOptions))
 			.build();
 	}
@@ -347,7 +349,7 @@ public class LlmService implements ILlmService, JmanusListener<ModelChangeEvent>
 		OpenAiChatModel chatModel = openAiChatModel(dynamicModelEntity, defaultOptions);
 		return ChatClient.builder(chatModel)
 			// .defaultAdvisors(MessageChatMemoryAdvisor.builder(agentMemory).build())
-			.defaultAdvisors(new SimpleLoggerAdvisor())
+			.defaultAdvisors(new SimpleLogAdvisor())
 			.defaultOptions(OpenAiChatOptions.fromOptions(defaultOptions))
 			.build();
 	}
@@ -357,7 +359,7 @@ public class LlmService implements ILlmService, JmanusListener<ModelChangeEvent>
 		OpenAiChatModel chatModel = openAiChatModel(dynamicModelEntity, defaultOptions);
 		return ChatClient.builder(chatModel)
 			// .defaultAdvisors(MessageChatMemoryAdvisor.builder(conversationMemory).build())
-			.defaultAdvisors(new SimpleLoggerAdvisor())
+			.defaultAdvisors(new SimpleLogAdvisor())
 			.build();
 	}
 

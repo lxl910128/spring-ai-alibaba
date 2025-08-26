@@ -50,7 +50,7 @@ public class PromptInitializationService {
 	 * @param namespace Namespace
 	 */
 	public void initializePromptsForNamespace(String namespace) {
-		String defaultLanguage = "en";
+		String defaultLanguage = "zh";
 		for (PromptEnum prompt : PromptEnum.values()) {
 			createPromptIfNotExists(namespace, prompt, defaultLanguage);
 		}
