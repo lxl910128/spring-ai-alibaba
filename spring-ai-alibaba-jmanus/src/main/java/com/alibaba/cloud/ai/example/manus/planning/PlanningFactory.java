@@ -82,6 +82,7 @@ import com.alibaba.cloud.ai.example.manus.tool.mapreduce.FinalizeTool;
 import com.alibaba.cloud.ai.example.manus.tool.mapreduce.MapOutputTool;
 import com.alibaba.cloud.ai.example.manus.tool.mapreduce.MapReduceSharedStateManager;
 import com.alibaba.cloud.ai.example.manus.tool.mapreduce.ReduceOperationTool;
+import com.alibaba.cloud.ai.example.manus.tool.searchAPI.GoogleSearch;
 import com.alibaba.cloud.ai.example.manus.tool.tableProcessor.TableProcessingService;
 import com.alibaba.cloud.ai.example.manus.tool.textOperator.TextFileOperator;
 import com.alibaba.cloud.ai.example.manus.tool.textOperator.TextFileService;
@@ -261,7 +262,7 @@ public class PlanningFactory implements IPlanningFactory {
 			// toolDefinitions.add(jsxGeneratorOperator);
 			toolDefinitions.add(new InnerStorageContentTool(unifiedDirectoryManager, summaryWorkflow, recorder));
 			toolDefinitions.add(new FileMergeTool(unifiedDirectoryManager));
-			// toolDefinitions.add(new GoogleSearch());
+			toolDefinitions.add(new GoogleSearch(objectMapper));
 			// toolDefinitions.add(new PythonExecute());
 			toolDefinitions.add(new FormInputTool(objectMapper));
 			toolDefinitions.add(new DataSplitTool(planId, manusProperties, sharedStateManager, unifiedDirectoryManager,

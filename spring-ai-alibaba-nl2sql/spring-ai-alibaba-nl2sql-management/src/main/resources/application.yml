@@ -2,10 +2,10 @@ server:
   port: 8065
 spring:
   datasource:
-    url: jdbc:mysql://cluster01.proxysql.staging.internal:6032/dlph?serverTimezone=UTC&useUnicode=true&characterEncoding=utf8
+    url: jdbc:mysql://cluster01.proxysql.staging.internal:6032/app?serverTimezone=UTC&useUnicode=true&characterEncoding=utf8
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: dlph_15509_v1_rw
-    password: Kv1dJmjps1tQkA4ivMC8KexuwOngP9hS
+    username: app_15509_v1_rw
+    password: Kv1JurqpjZPnCt4Ai2dShEeYD0GxIUyN
     type: com.alibaba.druid.pool.DruidDataSource
   jpa:
     hibernate:
