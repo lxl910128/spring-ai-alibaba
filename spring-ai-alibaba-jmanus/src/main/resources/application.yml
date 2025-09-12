@@ -6,12 +6,18 @@ spring:
   application:
     name: spring-ai-alibaba-openmanus
   profiles:
-    active: mysql
+    active: h2
   main:
     allow-circular-references: true
     lazy-initialization: false
   aop:
     proxy-target-class: true
+  servlet:
+    multipart:
+      max-file-size: 5368709120
+      max-request-size: 6442450944
+      enabled: true
+      file-size-threshold: 2048
   # Hikari Configuration
   datasource:
     hikari:
@@ -32,14 +38,10 @@ spring:
     properties:
       hibernate:
         format_sql: true
-  ai:
-    memory:
-      h2:
-        enabled: true
 
 logging:
   file:
-    name: /opt/data/logs/info.log
+    name: ./logs/info.log
   level:
     root: INFO
 

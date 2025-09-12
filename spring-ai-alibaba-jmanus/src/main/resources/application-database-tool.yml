@@ -5,10 +5,10 @@ database_use:
     amanus:
       type: mysql
       enable: true
-      url: jdbc:mysql://cluster01.proxysql.staging.internal:6032/dlph?serverTimezone=UTC&useUnicode=true&characterEncoding=utf8
+      url: jdbc:mysql://127.0.0.1:3306/amanus?serverTimezone=UTC&useUnicode=true&characterEncoding=utf8
       driver-class-name: com.mysql.cj.jdbc.Driver
-      username: dlph_15509_v1_rw
-      password: Kv1dJmjps1tQkA4ivMC8KexuwOngP9hS
+      username: root
+      password:
     # H2 配置示例
     testdb:
       type: h2
